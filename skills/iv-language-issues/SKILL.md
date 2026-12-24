@@ -18,7 +18,10 @@ directories, binary files, images, and generated code via `go-enry`).
 ## How to Run
 
 Execute the helper script [run.sh](./scripts/run.sh), optionally passing a
-target directory (defaults to `.`):
+target directory (defaults to `.`). The helper first uses an installed
+`iv-language-issues`, then downloads and verifies the version-matched release
+binary into the user's cache, and finally falls back to compiling this
+plugin's source when Go is available:
 
 ```bash
 ./scripts/run.sh [dir]
@@ -30,6 +33,23 @@ Or invoke the installed CLI binary directly if `iv-language-issues` is on
 ```bash
 iv-language-issues [dir]
 ```
+
+## Composition Contract
+
+Do not attempt to invoke this skill as a subprocess or call a slash command
+from another skill. Instead, a parent skill should instruct the agent to run
+`iv-language-issues` or this skill's helper and consume the JSON result.
+`issues[].issue` is the normalized input for follow-up operations on GitHub
+issues. Preserve the returned `directory` and derive the repository with Git
+or `gh` before addressing issue numbers, because issue numbers are local to a
+repository.
+
+For a "do X to every issue in the current code" workflow:
+
+1. Run the helper against the target repository.
+2. Iterate over the returned `issues[].issue` values.
+3. Apply X with the calling skill's chosen repository tool.
+4. Report operation results and the issue-to-code ranges when useful.
 
 ## Output Schema (`stdout`)
 

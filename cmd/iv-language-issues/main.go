@@ -25,6 +25,8 @@ const (
 	defaultDir       = "."
 )
 
+var version = "dev"
+
 // Report is the top-level JSON document emitted on stdout.
 type Report struct {
 	Directory string        `json:"directory"`
@@ -51,6 +53,7 @@ func run(args []string, stdout, stderr io.Writer) int {
 	var flagBuf bytes.Buffer
 	fs := flag.NewFlagSet("iv-language-issues", flag.ContinueOnError)
 	fs.SetOutput(&flagBuf)
+	showVersion := fs.Bool("version", false, "print version and exit")
 	fs.Usage = func() {
 		out := fs.Output()
 		fmt.Fprintln(out, "Usage: iv-language-issues [dir]")
@@ -60,6 +63,9 @@ func run(args []string, stdout, stderr io.Writer) int {
 		fmt.Fprintln(out, "")
 		fmt.Fprintln(out, "Output schema (stdout):")
 		fmt.Fprintln(out, "  {\"directory\": string, \"issues\": [{\"issue\": int, \"commits\": [{\"commit\": string, \"ranges\": [{\"file\": string, \"start\": int, \"end\": int}]}]}]}")
+		fmt.Fprintln(out, "")
+		fmt.Fprintln(out, "Options:")
+		fmt.Fprintln(out, "  -version  Print version and exit")
 		fmt.Fprintln(out, "")
 		fmt.Fprintln(out, "Exit codes:")
 		fmt.Fprintln(out, "  0  Success")
@@ -74,6 +80,17 @@ func run(args []string, stdout, stderr io.Writer) int {
 		}
 		fmt.Fprint(stderr, flagBuf.String())
 		return exitUsageError
+	}
+
+	if *showVersion {
+		if fs.NArg() != 0 {
+			fmt.Fprintln(&flagBuf, "error: -version does not accept arguments")
+			fs.Usage()
+			fmt.Fprint(stderr, flagBuf.String())
+			return exitUsageError
+		}
+		fmt.Fprintln(stdout, version)
+		return exitOK
 	}
 
 	if fs.NArg() > 1 {
