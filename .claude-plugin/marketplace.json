@@ -15,7 +15,6 @@
         "repo": "JJ/iv-language-issues"
       },
       "description": "Identify GitHub issues affecting current source code and check the state of those issues.",
-      "version": "0.2.0",
       "author": {
         "name": "JJ Merelo",
         "url": "https://github.com/JJ"

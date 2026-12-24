@@ -2,13 +2,14 @@
 set -euo pipefail
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-manifest="$script_dir/../../../.claude-plugin/plugin.json"
+manifest="$script_dir/../../../plugin.json"
 if [[ -n "${IV_LANGUAGE_ISSUES_VERSION:-}" ]]; then
   release_version="$IV_LANGUAGE_ISSUES_VERSION"
 elif [[ -f "$manifest" ]]; then
   release_version="$(sed -n 's/.*"version": "\([^"]*\)".*/\1/p' "$manifest" | head -n 1)"
 else
-  release_version="v0.1.0"
+  printf 'error: cannot find %s; set IV_LANGUAGE_ISSUES_VERSION to override it\n' "$manifest" >&2
+  exit 1
 fi
 if [[ -z "$release_version" ]]; then
   printf 'error: no plugin version is available\n' >&2

@@ -1,6 +1,5 @@
 {
   "name": "iv-language-issues",
-  "version": "0.2.0",
   "description": "Identify GitHub issues affecting current source code and check the state of those issues.",
   "author": {
     "name": "JJ Merelo",

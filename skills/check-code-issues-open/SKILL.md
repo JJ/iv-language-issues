@@ -44,7 +44,7 @@ Check the GitHub state of every issue identified by the
 6. Classify the result:
    - `PASS`: no issues are referenced by the current code, or every referenced
      issue is `OPEN`.
-   - `FAIL`: at least one referenced issue is `CLOSED` or `MERGED`.
+   - `FAIL`: at least one referenced issue is `CLOSED`.
    - `ERROR`: an analyzer or GitHub lookup failed.
 7. Report a concise table with issue number, state, title, URL, and the files
    and line ranges from the analyzer that reference it. Clearly distinguish

@@ -28,12 +28,8 @@ jobs:
           RELEASE_VERSION: ${{ github.ref_name }}
         run: |
           expected="${RELEASE_VERSION#v}"
-          plugin="$(jq -r .version .claude-plugin/plugin.json)"
-          compatibility="$(jq -r .version plugin.json)"
-          marketplace="$(jq -r '.plugins[] | select(.name == "iv-language-issues") | .version' .claude-plugin/marketplace.json)"
-          test "$plugin" = "$expected"
-          test "$compatibility" = "$expected"
-          test "$marketplace" = "$expected"
+          version="$(jq -r .version plugin.json)"
+          test "$version" = "$expected"
 
       - name: Build release archives
         env:

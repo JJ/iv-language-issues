@@ -45,7 +45,7 @@ The installer verifies `checksums.txt` before installing. Add
 On any platform supported by Go, install from the pinned module instead:
 
 ```bash
-go install github.com/JJ/iv-language-issues/cmd/iv-language-issues@v0.2.0
+go install github.com/JJ/iv-language-issues/cmd/iv-language-issues@latest
 ```
 
 Windows archives are published for direct use, although the automatic skill
@@ -93,12 +93,12 @@ requested operation on every returned issue number."
 ## Releases
 
 Pushing a `v<version>` tag publishes Linux, macOS, and Windows binaries for
-amd64 and arm64, plus SHA-256 checksums. The release workflow rejects tags
-whose version does not match the three plugin manifests:
+amd64 and arm64, plus SHA-256 checksums. `plugin.json` is the single version
+source; the release workflow rejects tags that do not match it:
 
 ```bash
 make release
-git push origin v0.2.0
+git push --follow-tags
 ```
 
 A container is not the primary distribution format: mounting a repository,
