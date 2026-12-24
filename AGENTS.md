@@ -3,6 +3,8 @@
 ## Critical Rules
 
 - **Never run tests.** Do not execute `go test` or any test runner commands locally in this repository. Tests are executed in CI via GitHub Actions (`.github/workflows/test.yml`).
+- **Avoid brittle tests and literal constants in tests.** Always define descriptive named constants or constant arrays/slices (for example, `USER_STORY_NO_COMMITS_ISSUE`, `ACTUAL_CODE_ISSUES`, named test file paths, and named line/issue constants) instead of scattering raw literal numbers, issue IDs, or file paths across test setups and assertions.
+- **Keep live-repository tests resilient.** Do not write repository assertions that break as new commits are added or when CI runs on a shallow checkout (`actions/checkout` defaults to `fetch-depth: 1`).
 
 ## Repository Overview
 

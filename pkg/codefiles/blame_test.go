@@ -9,6 +9,13 @@ import (
 	"testing"
 )
 
+// USER_STORY_NO_COMMITS_ISSUE only touched CI configuration, not code files.
+const USER_STORY_NO_COMMITS_ISSUE = 1
+
+// ACTUAL_CODE_ISSUES lists repository issues with commits affecting code files.
+// Go does not allow const arrays, so a fixed-size package array is used.
+var ACTUAL_CODE_ISSUES = [...]int{2, 3}
+
 func TestBlameIssues_MultipleCommitsIssuesAndFiles(t *testing.T) {
 	repo := initTestGitRepo(t)
 
@@ -198,6 +205,18 @@ func TestBlameIssues_CurrentRepository(t *testing.T) {
 		t.Fatalf("expected non-nil map from BlameIssues(%q)", repoRoot)
 	}
 
+	if _, exists := got[USER_STORY_NO_COMMITS_ISSUE]; exists {
+		t.Errorf("did not expect non-code issue #%d in %#v", USER_STORY_NO_COMMITS_ISSUE, got)
+	}
+
+	if !isShallowRepo(t, repoRoot) {
+		for _, issue := range ACTUAL_CODE_ISSUES {
+			if len(got[issue]) == 0 {
+				t.Errorf("expected commits for issue #%d in current repository, got %#v", issue, got)
+			}
+		}
+	}
+
 	for issue, commits := range got {
 		if issue <= 0 {
 			t.Errorf("expected positive issue number, got %d", issue)
@@ -287,6 +306,11 @@ func TestExtractIssueNumbers(t *testing.T) {
 			}
 		})
 	}
+}
+
+func isShallowRepo(t *testing.T, repo string) bool {
+	t.Helper()
+	return strings.TrimSpace(runGitTest(t, repo, "rev-parse", "--is-shallow-repository")) == "true"
 }
 
 func initTestGitRepo(t *testing.T) string {
