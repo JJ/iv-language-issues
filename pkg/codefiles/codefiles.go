@@ -1,0 +1,116 @@
+// Package codefiles identifies files within a directory tree that effectively
+// contain programming source code using go-enry.
+package codefiles
+
+import (
+	"fmt"
+	"io"
+	"io/fs"
+	"os"
+	"path/filepath"
+
+	"github.com/go-enry/go-enry/v2"
+)
+
+const maxFileReadBytes = 16 * 1024 * 1024 // 16 MiB cap when reading file contents for language detection.
+
+// Find recursively walks dir (defaulting to the current directory "." when
+// dir is empty) and returns a slice containing the paths of files that
+// effectively are programming code.
+func Find(dir string) ([]string, error) {
+	if dir == "" {
+		dir = "."
+	}
+
+	info, err := os.Stat(dir)
+	if err != nil {
+		return nil, fmt.Errorf("stat %q: %w", dir, err)
+	}
+	if !info.IsDir() {
+		return nil, fmt.Errorf("%q is not a directory", dir)
+	}
+
+	var codeFiles []string
+	err = filepath.WalkDir(dir, func(path string, d fs.DirEntry, walkErr error) error {
+		if walkErr != nil {
+			return walkErr
+		}
+
+		relPath, err := filepath.Rel(dir, path)
+		if err != nil {
+			return err
+		}
+		if relPath == "." {
+			return nil
+		}
+
+		slashPath := filepath.ToSlash(relPath)
+
+		if d.IsDir() {
+			if shouldSkipDir(slashPath) {
+				return filepath.SkipDir
+			}
+			return nil
+		}
+
+		if !d.Type().IsRegular() || isNonCodePath(slashPath) {
+			return nil
+		}
+
+		isCode, err := isCodeFile(path, slashPath)
+		if err != nil {
+			return err
+		}
+		if isCode {
+			codeFiles = append(codeFiles, path)
+		}
+
+		return nil
+	})
+	if err != nil {
+		return nil, err
+	}
+
+	return codeFiles, nil
+}
+
+func shouldSkipDir(slashPath string) bool {
+	dirPath := slashPath + "/"
+	return enry.IsDotFile(dirPath) || enry.IsVendor(dirPath) || enry.IsDocumentation(dirPath)
+}
+
+func isNonCodePath(slashPath string) bool {
+	return enry.IsDotFile(slashPath) ||
+		enry.IsVendor(slashPath) ||
+		enry.IsDocumentation(slashPath) ||
+		enry.IsConfiguration(slashPath) ||
+		enry.IsImage(slashPath)
+}
+
+func isCodeFile(path, slashPath string) (bool, error) {
+	content, err := readLimitedFile(path, maxFileReadBytes)
+	if err != nil {
+		return false, fmt.Errorf("read %q: %w", path, err)
+	}
+
+	if enry.IsBinary(content) || enry.IsGenerated(slashPath, content) {
+		return false, nil
+	}
+
+	lang := enry.GetLanguage(filepath.Base(path), content)
+	if lang == enry.OtherLanguage {
+		return false, nil
+	}
+
+	return enry.GetLanguageType(lang) == enry.Programming, nil
+}
+
+func readLimitedFile(path string, limit int64) ([]byte, error) {
+	f, err := os.Open(path)
+	if err != nil {
+		return nil, err
+	}
+	defer f.Close()
+
+	return io.ReadAll(io.LimitReader(f, limit))
+}
