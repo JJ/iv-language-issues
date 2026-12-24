@@ -10,6 +10,10 @@ elif [[ -f "$manifest" ]]; then
 else
   release_version="v0.1.0"
 fi
+if [[ -z "$release_version" ]]; then
+  printf 'error: no plugin version is available\n' >&2
+  exit 1
+fi
 release_version="v${release_version#v}"
 repository="JJ/iv-language-issues"
 install_dir="${IV_LANGUAGE_ISSUES_INSTALL_DIR:-$HOME/.local/bin}"
