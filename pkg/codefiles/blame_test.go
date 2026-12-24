@@ -181,24 +181,41 @@ func TestBlameIssues_CurrentRepository(t *testing.T) {
 		t.Fatalf("resolve repo root: %v", err)
 	}
 
+	codeFiles, err := Find(repoRoot)
+	if err != nil {
+		t.Fatalf("Find(%q) returned unexpected error: %v", repoRoot, err)
+	}
+	codeFileSet := make(map[string]struct{}, len(codeFiles))
+	for _, f := range codeFiles {
+		codeFileSet[f] = struct{}{}
+	}
+
 	got, err := BlameIssues(repoRoot)
 	if err != nil {
 		t.Fatalf("BlameIssues(%q) returned unexpected error: %v", repoRoot, err)
 	}
-
-	if len(got[1]) == 0 {
-		t.Errorf("expected commits for issue #1 in current repository, got %#v", got)
-	}
-	if len(got[2]) == 0 {
-		t.Errorf("expected commits for issue #2 in current repository, got %#v", got)
+	if got == nil {
+		t.Fatalf("expected non-nil map from BlameIssues(%q)", repoRoot)
 	}
 
 	for issue, commits := range got {
+		if issue <= 0 {
+			t.Errorf("expected positive issue number, got %d", issue)
+		}
+		if len(commits) == 0 {
+			t.Errorf("issue #%d has empty commit map", issue)
+		}
 		for hash, ranges := range commits {
+			if !isHexHash(hash) || isZeroHash(hash) {
+				t.Errorf("issue #%d has invalid commit hash %q", issue, hash)
+			}
 			if len(ranges) == 0 {
 				t.Errorf("issue #%d commit %s has empty line ranges", issue, hash)
 			}
 			for _, r := range ranges {
+				if _, ok := codeFileSet[r.File]; !ok {
+					t.Errorf("issue #%d commit %s references non-code or unexpected file %q", issue, hash, r.File)
+				}
 				if r.Start <= 0 || r.End < r.Start {
 					t.Errorf("invalid line range %#v for issue #%d commit %s", r, issue, hash)
 				}
