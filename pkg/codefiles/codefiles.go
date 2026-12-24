@@ -12,7 +12,7 @@ import (
 	"github.com/go-enry/go-enry/v2"
 )
 
-const maxFileReadBytes = 16 * 1024 * 1024 // 16 MiB cap when reading file contents for language detection.
+const maxFileReadBytes = 16 * 1024 // 16 MiB cap when reading file contents for language detection.
 
 // Find recursively walks dir and returns the paths of regular files that
 // effectively contain programming source code, in lexical order.
