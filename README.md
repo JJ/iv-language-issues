@@ -17,11 +17,18 @@ The repository is both a marketplace catalog and a plugin:
 /plugin install iv-language-issues@iv-language-issues
 ```
 
-The installed skill is available as `/iv-language-issues`. It automatically
-uses a matching prebuilt release binary, if one exists, and otherwise compiles
-the pinned plugin source with Go. Plugin installation does not provide a
-general-purpose post-install hook, so the binary is fetched or compiled on the
-skill's first use rather than at marketplace installation time.
+The plugin installs two skills:
+
+- `/iv-language-issues` returns the issues affecting current source code.
+- `/iv-language-issues:check-code-issues-open` checks that those issues are
+  still open with `gh`, without changing issue state.
+
+Because both skills are inside the plugin's `skills/` directory, no separate
+catalog entry is needed. The analyzer skill automatically uses a matching
+prebuilt release binary, if one exists, and otherwise compiles the pinned
+plugin source with Go. Plugin installation does not provide a general-purpose
+post-install hook, so the binary is fetched or compiled on the skill's first
+use rather than at marketplace installation time.
 
 ## Install the CLI independently
 
@@ -38,7 +45,7 @@ The installer verifies `checksums.txt` before installing. Add
 On any platform supported by Go, install from the pinned module instead:
 
 ```bash
-go install github.com/JJ/iv-language-issues/cmd/iv-language-issues@v0.1.0
+go install github.com/JJ/iv-language-issues/cmd/iv-language-issues@v0.2.0
 ```
 
 Windows archives are published for direct use, although the automatic skill
@@ -90,8 +97,8 @@ amd64 and arm64, plus SHA-256 checksums. The release workflow rejects tags
 whose version does not match the three plugin manifests:
 
 ```bash
-git tag v0.1.0
-git push origin v0.1.0
+make release
+git push origin v0.2.0
 ```
 
 A container is not the primary distribution format: mounting a repository,

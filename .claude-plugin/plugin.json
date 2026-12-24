@@ -1,7 +1,7 @@
 {
   "name": "iv-language-issues",
-  "version": "0.1.0",
-  "description": "Identify GitHub issues affecting the current programming source code of a repository using go-enry and git blame.",
+  "version": "0.2.0",
+  "description": "Identify GitHub issues affecting current source code and check the state of those issues.",
   "author": {
     "name": "JJ Merelo",
     "url": "https://github.com/JJ"

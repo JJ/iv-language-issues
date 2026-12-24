@@ -5,7 +5,7 @@
     "url": "https://github.com/JJ"
   },
   "metadata": {
-    "description": "Skill plugin for mapping git-blamed source code lines to GitHub issue references."
+    "description": "Skills for tracing current source code to GitHub issues and validating their state."
   },
   "plugins": [
     {
@@ -14,8 +14,8 @@
         "source": "github",
         "repo": "JJ/iv-language-issues"
       },
-      "description": "Identify GitHub issues affecting the current programming source code of a repository using go-enry and git blame.",
-      "version": "0.1.0",
+      "description": "Identify GitHub issues affecting current source code and check the state of those issues.",
+      "version": "0.2.0",
       "author": {
         "name": "JJ Merelo",
         "url": "https://github.com/JJ"
