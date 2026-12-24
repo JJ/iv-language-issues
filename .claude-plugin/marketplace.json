@@ -1,0 +1,27 @@
+{
+  "name": "iv-language-issues",
+  "owner": {
+    "name": "JJ Merelo",
+    "url": "https://github.com/JJ"
+  },
+  "metadata": {
+    "description": "Skill plugin for mapping git-blamed source code lines to GitHub issue references."
+  },
+  "plugins": [
+    {
+      "name": "iv-language-issues",
+      "source": {
+        "source": "github",
+        "repo": "JJ/iv-language-issues"
+      },
+      "description": "Identify GitHub issues affecting the current programming source code of a repository using go-enry and git blame.",
+      "version": "0.1.0",
+      "author": {
+        "name": "JJ Merelo",
+        "url": "https://github.com/JJ"
+      },
+      "repository": "https://github.com/JJ/iv-language-issues",
+      "license": "AGPL-3.0-or-later"
+    }
+  ]
+}
