@@ -107,6 +107,10 @@ add friction without providing a better interface than a standalone binary. A
 container can still wrap the published binary when an isolated environment is
 required.
 
+### Version story
+
+- v0.2.1: refines `check-code-issues-open` to have a reusable check
+
 ## Development
 
 ```bash
