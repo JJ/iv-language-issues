@@ -218,8 +218,8 @@ func TestBlameIssues_CurrentRepository(t *testing.T) {
 	}
 
 	for issue, commits := range got {
-		if issue <= 0 {
-			t.Errorf("expected positive issue number, got %d", issue)
+		if issue <= 1 {
+			t.Errorf("expected positive non-user story issue number, got %d", issue)
 		}
 		if len(commits) == 0 {
 			t.Errorf("issue #%d has empty commit map", issue)
