@@ -10,7 +10,8 @@ vendor code, generated code, dotfiles, binary files, and images are excluded.
 
 ## Install as a Copilot or Claude Code plugin
 
-The repository is both a marketplace catalog and a plugin:
+The repository is both a marketplace catalog and a plugin. Write this to first
+download the catalog and then all plugins:
 
 ```text
 /plugin marketplace add JJ/iv-language-issues
