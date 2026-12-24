@@ -1,5 +1,6 @@
-// Package codefiles identifies files within a directory tree that effectively
-// contain programming source code using github.com/go-enry/go-enry/v2.
+// Package codefiles identifies programming source files within a directory tree
+// using github.com/go-enry/go-enry/v2 and maps their git-blamed line ranges
+// to issue references in commit messages.
 package codefiles
 
 import (
