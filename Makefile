@@ -1,12 +1,19 @@
-.PHONY: all vet test install build
+BINDIR ?= $(if $(shell go env GOBIN),$(shell go env GOBIN),$(shell go env GOPATH)/bin)
+BINARY := iv-language-issues
 
-all: install vet build test
+.PHONY: all installdeps vet build test install mod-verify
+
+all: installdeps vet build test
 
 installdeps:
 	go mod download
 
 build:
-	go build  ./...
+	go build ./...
+
+install:
+	mkdir -p "$(BINDIR)"
+	go build -o "$(BINDIR)/$(BINARY)" ./cmd/iv-language-issues
 
 test:
 	go test -v -race ./...
