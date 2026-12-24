@@ -1,9 +1,9 @@
 # Code issues
 
-`iv-language-issues` maps issue references in Git commit messages to the lines
-of the repository's current programming-language source that those commits
-introduced. Its deterministic JSON interface is suitable for skills, agents,
-scripts, and CI.
+`iv-language-issues` contains a script that maps issue references in Git commit
+messages to the lines of the repository's current programming-language source
+that those commits introduced. Its deterministic JSON interface is suitable for
+skills, agents, scripts, and CI.
 
 Only tracked programming files are included. Documentation, configuration,
 vendor code, generated code, dotfiles, binary files, and images are excluded.
