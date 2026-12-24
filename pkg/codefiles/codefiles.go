@@ -1,5 +1,5 @@
 // Package codefiles identifies files within a directory tree that effectively
-// contain programming source code using go-enry.
+// contain programming source code using github.com/go-enry/go-enry/v2.
 package codefiles
 
 import (
@@ -14,9 +14,20 @@ import (
 
 const maxFileReadBytes = 16 * 1024 * 1024 // 16 MiB cap when reading file contents for language detection.
 
-// Find recursively walks dir (defaulting to the current directory "." when
-// dir is empty) and returns a slice containing the paths of files that
-// effectively are programming code.
+// Find recursively walks dir and returns the paths of regular files that
+// effectively contain programming source code, in lexical order.
+//
+// If dir is empty, Find defaults to the current working directory (".").
+// Returned paths preserve dir as their prefix (for example, "pkg/foo.go" when
+// dir is "." or "" and "/abs/pkg/foo.go" when dir is "/abs").
+//
+// Find skips non-regular files (such as symbolic links) and excludes files and
+// directories classified by go-enry as dotfiles, vendor code, documentation,
+// configuration, images, binary data, or generated code. Only files whose
+// detected language has type enry.Programming are included.
+//
+// An error is returned if dir does not exist, is not a directory, or if
+// walking or reading files fails.
 func Find(dir string) ([]string, error) {
 	if dir == "" {
 		dir = "."
