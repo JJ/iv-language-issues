@@ -1,7 +1,7 @@
 BINDIR ?= $(if $(shell go env GOBIN),$(shell go env GOBIN),$(shell go env GOPATH)/bin)
 BINARY := iv-language-issues
 
-.PHONY: all installdeps vet build test install mod-verify
+.PHONY: all installdeps vet build test install mod-verify release release-this-version
 
 all: installdeps vet build test
 
@@ -23,3 +23,6 @@ vet:
 
 mod-verify:
 	go mod verify
+
+release release-this-version:
+	./scripts/release-this-version.sh
