@@ -2,7 +2,7 @@
 
 all: install vet build test
 
-install:
+installdeps:
 	go mod download
 
 build:

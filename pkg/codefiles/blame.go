@@ -19,9 +19,9 @@ var issueRefPattern = regexp.MustCompile(`#([0-9]+)\b`)
 // LineRange represents a contiguous inclusive 1-based line range in File
 // attributed to a commit in the current version of the file.
 type LineRange struct {
-	File  string
-	Start int
-	End   int
+	File  string `json:"file"`
+	Start int    `json:"start"`
+	End   int    `json:"end"`
 }
 
 // BlameIssues finds programming source files in dir via Find, runs git blame on
